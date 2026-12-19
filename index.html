@@ -23,7 +23,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#0d1b2a;--bg2:#13233a;--grid:#26384f;--chalk:#e8edf3;--mute:#8fa1b8;--amber:#c9a24b;--mint:#6fb3c4;--card:#12213a;--disp:'Bricolage Grotesque',system-ui,'Segoe UI',Arial,sans-serif;--body:'Instrument Sans',system-ui,'Segoe UI',Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
@@ -74,7 +76,7 @@ nav .btn{padding:9px 18px;font-size:14px;color:#0d1b2a;margin-left:auto}nav .lin
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .num b{font:800 40px var(--disp);color:var(--mint);display:block;flex:none;line-height:1.1;white-space:nowrap}
 .num b.txt{font-size:clamp(22px,2.3vw,30px);white-space:normal}
-.ft .dm span{display:inline-block;font:inherit;color:inherit;margin:0;padding:0;line-height:inherit}.js .num.in .dm .d{animation:dmD .9s ease .55s both}.js .num.in .dm .a{animation:dmA .5s ease 1.15s both}.js .num.in .dm .m{animation:dmM .7s cubic-bezier(.2,.8,.2,1.3) 1.45s both}@keyframes dmD{0%{opacity:.5;transform:scale(1.12)}60%{opacity:1;color:var(--chalk)}100%{opacity:1;transform:none}}@keyframes dmA{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}@keyframes dmM{0%{opacity:0;transform:translateX(-14px) scale(.8)}60%{opacity:1;color:#f2d38a}100%{opacity:1;transform:none}}.paused .dm span{animation:none!important}
+.ft .dm span:not(.sr){display:inline-block;font:inherit;color:inherit;margin:0;padding:0;line-height:inherit}.js .num.in .dm .d{animation:dmD .9s ease .55s both}.js .num.in .dm .a{animation:dmA .5s ease 1.15s both}.js .num.in .dm .m{animation:dmM .7s cubic-bezier(.2,.8,.2,1.3) 1.45s both}@keyframes dmD{0%{opacity:.5;transform:scale(1.12)}60%{opacity:1;color:var(--chalk)}100%{opacity:1;transform:none}}@keyframes dmA{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}@keyframes dmM{0%{opacity:0;transform:translateX(-14px) scale(.8)}60%{opacity:1;color:#f2d38a}100%{opacity:1;transform:none}}.paused .dm span{animation:none!important}
 .num{perspective:900px;cursor:pointer}.fl{position:relative;height:150px;transition:transform .7s;transform-style:preserve-3d}.num.flip .fl{transform:rotateY(180deg)}@media(hover:hover){.num:hover .fl{transform:rotateY(180deg)}}
 .ft,.bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--grid);background:var(--card);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
 .bk{transform:rotateY(180deg);border-color:var(--amber)}.bk span{font-size:15px;color:var(--chalk);line-height:1.5}
@@ -216,7 +218,7 @@ h2.in .ul,h2 .ul.in{background-size:100% 4px}
 <div id="bar"></div>
 <header class="w">
 <nav>
- <a class="logo" href="#" aria-label="Timothy Adentwi, back to top"><img src="logo-tim.png" alt="Timothy Adentwi" width="272" height="200"></a>
+ <a class="logo" href="#" aria-label="Timothy Adentwi, back to top"><img src="logo-tim.png" alt="Timothy Adentwi" width="163" height="120"></a>
  <div class="brand"><b>Timothy Adentwi <span class="badge">PMP certified</span></b><small>Project &amp; operations · Accra, Ghana</small></div>
  <div class="links"><a href="#work">Selected work</a><a href="#lab">Results</a><a href="#about">About</a><a href="#beliefs">Approach</a><a href="#contact">Contact</a></div>
  <a class="btn" href="Timothy_Adentwi_CV.pdf" download aria-label="Download CV"><span class="hm">Download </span>CV</a>
@@ -256,7 +258,7 @@ h2.in .ul,h2 .ul.in{background-size:100% 4px}
 
 <div class="nums">
 <div class="num" tabindex="0" role="button" aria-pressed="false"><div class="fl"><div class="ft"><b class="cnt" data-n="350" data-s="+">350+</b><span>vehicles on one fleet system</span><small>tap for details</small></div><div class="bk"><span>350+ organisational and privately owned vehicles, moved off spreadsheets and paper onto one internally built system.</span></div></div></div>
-<div class="num" tabindex="0" role="button" aria-pressed="false"><div class="fl"><div class="ft"><b class="txt dm" aria-label="Days to minutes"><span class="d" aria-hidden="true">Days</span> <span class="a" aria-hidden="true">→</span> <span class="m" aria-hidden="true">mins</span></b><span>fleet request response time</span><small>tap for details</small></div><div class="bk"><span>Booking, driver assignment and repairs now run through automated requests and notifications.</span></div></div></div>
+<div class="num" tabindex="0" role="button" aria-pressed="false"><div class="fl"><div class="ft"><b class="txt dm"><span class="sr">Days to minutes</span><span class="d" aria-hidden="true">Days</span> <span class="a" aria-hidden="true">→</span> <span class="m" aria-hidden="true">mins</span></b><span>fleet request response time</span><small>tap for details</small></div><div class="bk"><span>Booking, driver assignment and repairs now run through automated requests and notifications.</span></div></div></div>
 <div class="num" tabindex="0" role="button" aria-pressed="false"><div class="fl"><div class="ft"><b class="cnt" data-n="73" data-s="%" data-p="~">~73%</b><span>fewer vehicle accidents a year</span><small>tap for details</small></div><div class="bk"><span>From about 15 a year to about 4, with periodic driver refresher courses in place.</span></div></div></div>
 <div class="num" tabindex="0" role="button" aria-pressed="false"><div class="fl"><div class="ft"><b class="cnt" data-n="1.5" data-d="1" data-s="M" data-p="US$">US$1.5M</b><span>of inventory standardised and reconciled</span><small>tap for details</small></div><div class="bk"><span>2,000+ items worth over US$1.5M in an assigned warehouse, standardised and reconciled with item codes and reorder points.</span></div></div></div>
 </div>
