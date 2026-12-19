@@ -387,7 +387,7 @@ const mo=$('.mo');function setPaused(v){paused=v;document.documentElement.classL
 mo.onclick=()=>setPaused(!paused);try{if(localStorage.getItem('motion')==='off')setPaused(true)}catch(_){}
 function countUp(b){const n=+b.dataset.n,d=+(b.dataset.d||0),p=b.dataset.p||'',s=b.dataset.s||'',t0=performance.now(),D=1400;b._t=t0;
  const f=now=>{if(b._t!==t0)return;const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);b.textContent=p+(n*e).toFixed(d)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-const revealSel='.num,.org,.lens,.case,.ba tbody tr,.ab,.st,.tools span,.quotes figure,.contact,section h2,.seek,.key';
+const revealSel='.num,.org,.lens,.case,.ba tbody tr,.ab,.st,.tools span,.quotes figure,.contact,section h2,.key';
 if(!still){
  const groups=new Map();
  $$(revealSel).forEach(el=>{const g=el.parentElement;const i=groups.get(g)||0;groups.set(g,i+1);el.classList.add('rv');el.style.setProperty('--d',Math.min(i,8)*0.08+'s')});
